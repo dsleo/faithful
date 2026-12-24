@@ -1,0 +1,33 @@
+/* The page around the review, and the form that adds a pair. Tokens are in review.css. */
+.app-header, .review-page, .app-footer { width: min(1240px, 100% - 72px); margin-inline: auto; }
+.app-header { display: flex; align-items: center; justify-content: space-between; min-height: 64px; border-bottom: 1px solid var(--line); }
+.app-brand { display: flex; align-items: center; gap: var(--s2); text-decoration: none; }
+.app-brand strong { font: 400 var(--t-title) var(--serif); }
+.app-add { display: inline-flex; align-items: center; gap: var(--s2); }
+.app-files { display: flex; justify-content: space-between; margin-top: var(--s2); padding-top: var(--s2); border-top: 1px solid var(--line); }
+.app-files .rr-text-button { margin: 0; }
+.app-footer { padding-block: var(--s4); border-top: 1px solid var(--line); color: var(--ink-2); font-size: var(--t-label); }
+body:has(.blueprint) :is(.app-header, .review-page, .app-footer) { width: min(1800px, 100% - 72px); }
+.review-case-list h3 { margin-top: var(--s2); }
+.review-reading { padding-top: var(--s3); }
+.rr-hint { margin: var(--s4) 0; font-size: var(--t-read); }
+.math-display { display: block; max-width: 100%; overflow-x: auto; margin: var(--s2) 0; }
+.math-inline .katex { font-size: 1em; }
+.math-pending { opacity: 0; }
+label:has(> input[type='file']:focus-visible) { outline: 2px solid var(--warm); outline-offset: 2px; }
+
+.editor h2 { margin: var(--s4) 0 var(--s3); font: 400 var(--t-title) var(--serif); }
+.editor fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
+.editor-columns { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s5); margin-top: var(--s4); }
+.editor-field { display: block; margin-bottom: var(--s2); font-weight: 600; }
+.editor-field small { margin-left: var(--s2); color: var(--ink-2); font-size: var(--t-label); font-weight: 400; }
+.editor-field :is(input, textarea, select) { display: block; width: 100%; min-height: 40px; margin-top: var(--s1); padding: var(--s2) var(--s3); border: 1px solid var(--line); background: var(--card); color: var(--ink); font: var(--t-ui)/1.5 var(--sans); resize: vertical; }
+.editor-field .is-code { font-family: var(--mono); }
+.editor-preview { max-height: 22rem; overflow: auto; margin-bottom: var(--s4); padding: var(--s2) var(--s3); border-left: 3px solid var(--line); font-size: var(--t-ui); }
+.editor-preview ol { margin: var(--s1) 0 0; padding-left: var(--s4); }
+.editor-preview li { margin-bottom: var(--s1); }
+.editor-file { display: inline-block; position: relative; }
+.editor-found { margin: var(--s1) 0 var(--s3); color: var(--ink-2); }
+.editor-actions { display: flex; align-items: center; gap: var(--s4); margin-top: var(--s4); padding-top: var(--s3); border-top: 1px solid var(--line); }
+@media (max-width: 1000px) { .editor-columns { grid-template-columns: 1fr; gap: var(--s4); } }
+@media (max-width: 720px) { body :is(.app-header, .review-page, .app-footer):not(#root) { width: calc(100% - 40px); } }

@@ -1,0 +1,12 @@
+@font-face { font-family: 'CMU Serif'; font-style: normal; font-weight: 400 700; font-display: swap; src: url('./fonts/cmu-serif.woff2') format('woff2'); }
+@font-face { font-family: 'CMU Sans'; font-style: normal; font-weight: 400 700; font-display: swap; src: url('./fonts/cmu-sans.woff2') format('woff2'); }
+@font-face { font-family: 'CMU Typewriter'; font-style: normal; font-weight: 400; font-display: swap; src: url('./fonts/cmu-typewriter.woff2') format('woff2'); }
+html { font-synthesis: none; -webkit-font-smoothing: antialiased; background: var(--paper); color: var(--ink); font: var(--t-ui)/1.55 var(--sans); }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; min-width: 320px; }
+button, input, select, textarea { font: inherit; }
+button { cursor: pointer; }
+button:disabled { cursor: not-allowed; opacity: .5; }
+a { color: inherit; }
+::selection { background: var(--warm-wash); }
