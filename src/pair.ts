@@ -12,7 +12,7 @@ export type Pair = {
   target: string | null    // the Lean statement, shown next to `statement`
   lean: string             // the Lean source that proves it
   theorem?: string         // qualified name of the main theorem in `lean`
-  // checked: Lean accepted it in Proofscape. sketch: Lean was never run on it. yours: added in this browser, not checked here.
+  // checked: Lean accepted it, in Proofscape or in the paper's own project. sketch: Lean was never run on it. yours: added in this browser, not checked here.
   status: 'checked' | 'sketch' | 'yours'
   constants?: string[]     // Mathlib names the source uses, for the hover descriptions
   routeNote?: string

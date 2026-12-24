@@ -31,3 +31,30 @@ label:has(> input[type='file']:focus-visible) { outline: 2px solid var(--warm); 
 .editor-actions { display: flex; align-items: center; gap: var(--s4); margin-top: var(--s4); padding-top: var(--s3); border-top: 1px solid var(--line); }
 @media (max-width: 1000px) { .editor-columns { grid-template-columns: 1fr; gap: var(--s4); } }
 @media (max-width: 720px) { body :is(.app-header, .review-page, .app-footer):not(#root) { width: calc(100% - 40px); } }
+
+/* the page of a paper */
+.review-top-title a { color: var(--warm); font: 600 var(--t-label) var(--sans); }
+.review-top:has(+ .review-case-content > .paper) h2 { white-space: normal; }
+.paper > p, .paper-notes { max-width: 46rem; }
+.paper > p { margin: 0 0 var(--s3); }
+.paper .paper-by { color: var(--ink-2); }
+.paper .paper-lead { font: var(--t-read)/1.7 var(--serif); }
+.paper h3 { margin: var(--s5) 0 var(--s2); font: 400 var(--t-title)/1.25 var(--serif); }
+.paper-results { width: 100%; border-collapse: collapse; background: var(--card); border: 1px solid var(--line); }
+.paper-results :is(th, td) { padding: var(--s3); border-top: 1px solid var(--line); text-align: left; vertical-align: top; }
+.paper-results thead th { border-top: 0; font: 700 var(--t-label)/1.4 var(--sans); color: var(--ink-2); }
+.paper-results :is(tbody th, td:nth-child(n + 3)) { white-space: nowrap; }
+.paper-results td strong { display: block; font: 400 var(--t-read)/1.4 var(--serif); }
+.paper-differs { color: var(--bad); font-weight: 600; }
+.paper-notes { margin: 0; }
+.paper-notes > div { display: grid; grid-template-columns: 8.5rem 1fr; gap: var(--s3); padding: var(--s3) 0; border-top: 1px solid var(--line); }
+.paper-notes dt { font-weight: 600; }
+.paper-notes dd { margin: 0; }
+@media (max-width: 720px) {
+  .paper-results thead { display: none; }
+  .paper-results :is(tr, th, td) { display: block; }
+  .paper-results tr { padding: var(--s3); border-top: 1px solid var(--line); }
+  .paper-results tbody :is(th, td) { padding: 0 0 var(--s2); border: 0; white-space: normal; }
+  .paper-results td[data-label]::before { content: attr(data-label) ': '; color: var(--ink-2); }
+  .paper-notes > div { grid-template-columns: 1fr; gap: var(--s1); }
+}

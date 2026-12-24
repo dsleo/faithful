@@ -130,7 +130,7 @@ export default function RouteReader({ caseId, proof, source, constants, solution
       {(practice || !reference) && <label className="rr-none-toggle"><input type="checkbox" checked={Boolean(none)} onChange={() => save(toggleNoLean(record, step))} /> No Lean declaration carries this step</label>}
       {g && <div className={`rr-answer is-${g.verdict}`}>
         <p><strong>{verdictText[g.verdict]}.</strong> {g.expectNone ? 'The key says no local declaration carries this step.' : <>The key links it to {g.expected.map(short).join(', ')}.</>}{g.missing.length > 0 && !g.expectNone && g.found.length > 0 && <> You missed {g.missing.map(short).join(', ')}.</>}{g.extra.length > 0 && <> {g.extra.map(short).join(', ')} {g.extra.length > 1 ? 'are' : 'is'} not in the key.</>}</p>
-        <p className="rr-ref">{g.note}</p>
+        <p className="rr-ref"><MathText text={g.note} /></p>
       </div>}
      </div>
      <div className="rr-right">

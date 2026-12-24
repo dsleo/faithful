@@ -6,14 +6,14 @@ import { evidenceOf, type Pair } from './pair'
 import { reviewKeys } from './store'
 import { emptyReview, parseReview, reviewIsStale, routeChoices, statementChoices, type Review, type StatementJudgment } from './reviewState'
 
-function readReview(key: string): Review {
+export function readReview(key: string): Review {
   try { return parseReview(localStorage.getItem(key)) } catch { return { ...emptyReview } }
 }
 
-const relationText = { 'lean-stronger': 'Lean proves more than the informal statement', 'lean-weaker': 'Lean proves less than the informal statement', different: 'Lean states something different' } as const
+export const relationText = { 'lean-stronger': 'Lean proves more than the informal statement', 'lean-weaker': 'Lean proves less than the informal statement', different: 'Lean states something different' } as const
 
 // Curated labels mark Lean names with backticks; math stays in MathText.
-function Rich({ text }: { text: string }) {
+export function Rich({ text }: { text: string }) {
   return <>{text.split(/`([^`]+)`/).map((part, i) => i % 2 ? <code key={i}>{part}</code> : <MathText key={i} text={part} />)}</>
 }
 
