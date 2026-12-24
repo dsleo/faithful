@@ -28,6 +28,6 @@ npm run build
 
 `public/data/pairs.json` holds the 28 built-in pairs. They are authored and checked in [Proofscape](https://github.com/dsleo/proofscape); do not edit the file by hand. To refresh it from a checkout next to this one, run `npm run sync:proofscape`.
 
-The repository is private, so nothing deploys on push. To publish the site under `/faithful/`, set GitHub Pages to deploy from GitHub Actions and run the `pages.yml` workflow by hand. The site itself may be public even when the repository is not.
+Every push to `main` runs the tests and the build. It also deploys the site under `/faithful/` once GitHub Pages is turned on for the repository with GitHub Actions as its source. Pages needs a public repository or a paid GitHub plan, and the site can be public even when the repository is not.
 
 `public/data/mathlib-docs.json` contains Mathlib docstrings and signatures, and some built-in proofs are ports from Mathlib (Apache 2.0, `MATHLIB-LICENSE.txt`). The fonts are Computer Modern Unicode (`CMU-FONT-LICENSE-OFL.txt`).
